@@ -1,0 +1,22 @@
+[package]
+name = "srwdf-examples"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+authors = ["Simone Pandolfi"]
+description = "Circuits on srwdf ported from the pywdf examples that derive from the WaveDigitalFilters examples (GPL-3.0)"
+repository = "https://github.com/simo-pandolfi/srwdf-examples"
+license = "GPL-3.0-only"
+keywords = ["audio", "dsp", "wave-digital-filter", "virtual-analog"]
+categories = ["multimedia::audio", "simulation"]
+readme = "README.md"
+exclude = ["py_wrapper", ".github", "scripts"]
+
+[dependencies]
+srwdf = { git = "https://github.com/simo-pandolfi/srwdf.git", tag = "v0.1.0" }
+
+[features]
+default = []
+# Frequency-response plots in the examples (srwdf feature `analysis`).
+analysis = ["srwdf/analysis"]

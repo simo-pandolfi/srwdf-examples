@@ -1,0 +1,31 @@
+# srwdf-examples - circuits from the WaveDigitalFilters examples, on srwdf
+# Copyright (c) 2026 Simone Pandolfi
+# Ports of examples by Jatin Chowdhury (GPL-3.0) via pywdf - see ATTRIBUTION.md
+#
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Python bindings of the srwdf-examples circuits, for the validation against
+# pywdf. Standalone crate: not in a workspace with srwdf-examples, excluded
+# from its package, with its own Cargo.lock.
+
+[package]
+name = "srwdf_examples_py"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-only"
+
+[lib]
+# The module name seen by Python (`import srwdf_examples_py`); it must match
+# the #[pymodule] function in src/lib.rs.
+name = "srwdf_examples_py"
+crate-type = ["cdylib"]
+
+[dependencies]
+srwdf-examples = { path = ".." }
+srwdf = { git = "https://github.com/simo-pandolfi/srwdf.git", tag = "v0.1.0" }
+pyo3 = { version = "0.27", features = ["extension-module"] }
+numpy = "0.27"
+
+# Empty workspace: keeps this crate out of any workspace above it.
+[workspace]
